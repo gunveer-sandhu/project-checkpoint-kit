@@ -1,10 +1,12 @@
 # Project Checkpoint Kit
 
-**Portable project context. Recoverable work across agent sessions.**
+Project Checkpoint Kit gives people and AI agents shared records they can use across chats and handoffs.
 
-An instruction-driven context layer for long-running projects: keep project policy, current state, work ownership, evidence, and the next action outside the conversation. Give the next agent a small set of artifacts it can read and continue from.
+- **Coordinate agent teams.** Split work into assigned tasks, collect separate results with evidence, and keep a single shared record of progress.
+- **Resume a project.** Give a fresh chat or teammate the goal, completed work, and the next action.
+- **Recover interrupted work.** Keep blocked tasks and unconfirmed outcomes visible while independent work continues.
 
-**v0.3.0 is a Codex-tested preview.** The validation record covers local setup, fresh-chat resumption, and the shared-storage mapping. [Validation record](docs/VALIDATION.md)
+**v0.3.0 is a Codex-tested preview.** [Validation record](docs/VALIDATION.md)
 
 Use it for software development, research, operations, or any continuing project where a fresh session needs to know what is true, what has happened, and what remains. The core is a portable [Agent Skill](https://agentskills.io/specification). An optional Python helper initializes and checks local files; no hosted service is required.
 
@@ -20,6 +22,16 @@ Four files under your project's `.context/` directory:
 | `HANDOFF.md` | Exact continuation point and anything that must be reconciled before resuming |
 
 Add detailed guides, evidence artifacts, and history when they are useful. Existing documents can fulfill these roles: the skill asks agents to map what already exists before creating another system. The [context model](skills/project-checkpoint-kit/references/context-model.md) defines the fields and responsibilities.
+
+## Coordinate an agent team
+
+1. The coordinator assigns each worker a task ID, a clear scope, and a separate output path in `WORK.csv`.
+2. Workers read the shared project instructions, handle their own tasks, and save their results with evidence.
+3. The coordinator verifies the results and updates the shared ledger, state, and handoff. A fresh chat can then see what’s complete, what remains open, and what to do next.
+
+Use one coordinator to write the shared records. If several agents need to write the same record, use the storage system's conflict controls.
+
+In the recorded demo, two worker chats ran in parallel and returned separate findings. A fresh coordinator verified their evidence and updated the shared records. [Agent team demo](docs/evaluations/agent-team-demo.md)
 
 ## Start with the files
 
@@ -114,7 +126,7 @@ Installing a skill makes the workflow available. It does not make the agent read
 
 The same roles can map to Google Docs and a project spreadsheet. The mapping uses the host's existing authenticated Drive tools and relies on one canonical location for each record. See the [storage mapping](skills/project-checkpoint-kit/references/storage.md).
 
-Choose one canonical location for each record. For multiple agents, the default is one coordinator writing shared state while workers produce separate outputs. Ownership fields are coordination metadata, not locks.
+Choose one canonical location for each record and give each participant access to the records they need.
 
 ## Examples and validation
 

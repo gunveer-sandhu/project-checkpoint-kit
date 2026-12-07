@@ -69,6 +69,10 @@ Standalone Codex CLI 0.174.0 asked for a storage choice in one clean project and
 
 The four manually copied starter files passed the structural checker. In a separate synthetic example, a fresh chat used the README resume prompt and project files to finish both open tasks and preserve the completed work.
 
+## Agent team coordination
+
+Two standalone Codex CLI 0.174.0 worker chats used the v0.3.0 skill in one disposable research project. Their runs overlapped. Each wrote its assigned note, and file hashes confirmed the shared ledger, handoff, report, and sources were unchanged during the worker phase. A separate coordinator chat verified the notes, integrated them into the report, preserved the completed Alpha row, and updated the shared records. The final context passed the structural checker. [Agent team demo](evaluations/agent-team-demo.md)
+
 ## Reproduce the deterministic checks
 
 From the repository root:
@@ -85,7 +89,7 @@ For a fresh-agent exercise, copy an example to a disposable project directory so
 
 - End-to-end Claude Code execution and the packaged Codex Windows shell. The original draft also recorded a Codex 0.172.0-alpha.2 startup failure on a read-only filesystem.
 - Google Drive initialization and recovery by this packaged skill in a fresh host with authenticated tools.
-- Behavior under simultaneous writers or a backend's actual conflict controls.
+- Simultaneous writes to the same shared record and backend conflict controls.
 - Token savings, time savings, quality gains, adoption, or success rates across projects.
 - Plugin submission and Skills.sh listing.
 
