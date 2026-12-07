@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = Path(os.environ.get("AGENT_CONTROL_ROOM_SKILL_DIR", ROOT / "skills" / "project-continuity-notes"))
+SKILL_DIR = Path(os.environ.get("AGENT_CONTROL_ROOM_SKILL_DIR", ROOT / "skills" / "project-checkpoint-kit"))
 SCRIPT = SKILL_DIR / "scripts" / "context.py"
 spec = importlib.util.spec_from_file_location("context", SCRIPT)
 context = importlib.util.module_from_spec(spec)

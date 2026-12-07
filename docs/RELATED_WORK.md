@@ -26,7 +26,7 @@ The intended focus of this draft is a small, domain-independent set of project r
 
 ## Release name
 
-**Project Continuity Notes** describes the project records that let a fresh session resume work across domains. A GitHub repository-name search for `project-continuity-notes` returned no matches on 2026-12-07. [GitHub search](https://github.com/search?q=project-continuity-notes+in%3Aname&type=repositories)
+**Project Checkpoint Kit** describes the progress, evidence, and next action you save so a teammate or a fresh chat can pick up the project. The v0.1.0 preview used the name **Project Continuity Notes**.
 
 ## Claims to avoid
 

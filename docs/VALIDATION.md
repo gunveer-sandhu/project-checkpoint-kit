@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-07 for the v0.1.0 Codex-tested preview. This record covers testing before publication. The tagged installation check is recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-continuity-notes/releases/tag/v0.1.0).
+Updated 2026-12-07 for the v0.2.0 Codex-tested preview. The installation checks for the published tag are recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.2.0).
 
 ## Original draft
 
@@ -33,7 +33,7 @@ Raw final artifacts and task descriptions:
 - [Research session record](evaluations/research.md)
 - [Software session record](evaluations/software.md)
 
-## Release candidate checks
+## v0.1.0 preview checks
 
 | Check | Observed result |
 | --- | --- |
@@ -59,14 +59,18 @@ One authenticated operator exercised the documented mapping in a private, dispos
 
 This check used the connected Docs and Sheets tools in the same chat. Fresh-host invocation with Drive access remains to be exercised.
 
+## v0.2.0 preview check
+
+A fresh standalone Codex CLI 0.174.0 chat used `$project-checkpoint-kit` to resume the synthetic research project. It preserved Alpha's completed work row and all source files, finished Beta and Gamma with one sourced finding per tool, and updated the handoff. The changed context passed the structural checker. Both bundled fixtures passed, and the Windows helper suite passed 14 tests with one symlink test skipped for account permissions.
+
 ## Reproduce the deterministic checks
 
 From the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 skills/project-continuity-notes/scripts/context.py check examples/research/.context
-python3 skills/project-continuity-notes/scripts/context.py check examples/software/.context
+python3 skills/project-checkpoint-kit/scripts/context.py check examples/research/.context
+python3 skills/project-checkpoint-kit/scripts/context.py check examples/software/.context
 ```
 
 For a fresh-agent exercise, copy an example to a disposable project directory so the original fixture stays unchanged. Give a new agent the skill, the copied project location, and the suggested prompt in that example's README. Retain its changed artifacts and disclose any intervention.

@@ -1,6 +1,6 @@
 # Research continuation in two Codex chats
 
-Recorded on 2026-12-07 in standalone Codex CLI 0.174.0 on Windows. The [research fixture](../../examples/research/) was copied into a disposable project with the [skill](../../skills/project-continuity-notes/SKILL.md) installed locally.
+Recorded on 2026-12-07 in standalone Codex CLI 0.174.0 on Windows. The research fixture was copied into a disposable project with the v0.1.0 skill installed locally. [Research fixture](../../examples/research/) · [v0.1.0 skill](https://github.com/gunveer-sandhu/project-checkpoint-kit/blob/v0.1.0/skills/project-continuity-notes/SKILL.md)
 
 | Work item | Before the first chat | After the first chat | After the second chat |
 | --- | --- | --- | --- |

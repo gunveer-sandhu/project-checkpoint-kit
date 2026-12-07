@@ -1,9 +1,9 @@
 # Contributor instructions
 
-Project Continuity Notes is a portable project-context skill. Keep the first release small.
+Project Checkpoint Kit is a portable project-context skill. Keep the first release small.
 
 - Read README.md and docs/VALIDATION.md before changing product claims.
-- Treat skills/project-continuity-notes as the canonical distributable skill. Keep human-facing release and contributor docs outside it.
+- Treat skills/project-checkpoint-kit as the canonical distributable skill. Keep human-facing release and contributor docs outside it.
 - Keep the local helper compatible with Python 3.10+ and standard-library-only. Never add an overwrite/force option to initialization without a separately reviewed design.
 - Preserve the distinction between structural checks and verified facts, ownership fields and real locks, and attempted and confirmed external actions.
 - Keep all examples synthetic. Do not copy private project records, credentials, correspondence, or Drive links into this repository.

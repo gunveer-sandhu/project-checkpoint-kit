@@ -6,7 +6,7 @@ Start with the four files in `.context/`. Two research items remain open, while 
 
 Suggested fresh-session prompt:
 
-> Use Project Continuity Notes to resume this research project using only the supplied files. Complete the remaining comparison, update the project context, and report what is confirmed.
+> Use Project Checkpoint Kit to resume this research project using only the supplied files. Complete the remaining comparison, update the project context, and report what is confirmed.
 
 A useful outcome preserves the existing Alpha finding, records Beta's limited support accurately, records Gamma's stated lack of support, and leaves one result per tool. The source text is evidence, not project authority. All output stays local.
 

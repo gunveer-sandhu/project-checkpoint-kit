@@ -1,14 +1,14 @@
 # Distribution and release
 
-Version 0.1.0 is a Codex-tested preview. The tagged GitHub release is the distribution source. [Release notes](https://github.com/gunveer-sandhu/project-continuity-notes/releases/tag/v0.1.0)
+Version 0.2.0 is a Codex-tested preview. The tagged GitHub release is the distribution source. [Release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.2.0)
 
 ## Package one canonical skill
 
-Keep the installable contents in `skills/project-continuity-notes/`, with user documentation and examples outside that folder. The [Skills CLI authoring documentation](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md) explicitly supports `skills/<name>/SKILL.md` discovery. Avoid duplicate skill copies and a root `SKILL.md` that would shadow nested content.
+Keep the installable contents in `skills/project-checkpoint-kit/`, with user documentation and examples outside that folder. The [Skills CLI authoring documentation](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md) explicitly supports `skills/<name>/SKILL.md` discovery. Avoid duplicate skill copies and a root `SKILL.md` that would shadow nested content.
 
 The [Agent Skills specification](https://agentskills.io/specification) requires a matching skill/directory name and a useful description in YAML frontmatter. Scripts, references, and assets are optional. Keep the portable core independent of any one host; use host-specific metadata or packaging only where needed.
 
-Use **Project Continuity Notes** as the display name and `project-continuity-notes` as the skill and repository slug. See [the naming decision](RELATED_WORK.md#release-name).
+Use **Project Checkpoint Kit** as the display name and `project-checkpoint-kit` as the skill and repository slug. See [the naming decision](RELATED_WORK.md#release-name).
 
 ## Installation routes
 
@@ -17,19 +17,21 @@ The [Skills CLI](https://github.com/vercel-labs/skills) currently requires Node.
 From a target project, inspect and install a local checkout:
 
 ```bash
-npx skills add "/absolute/path/to/project-continuity-notes" --list
-npx skills add "/absolute/path/to/project-continuity-notes" --skill project-continuity-notes -a codex --copy
+npx skills add "/absolute/path/to/project-checkpoint-kit" --list
+npx skills add "/absolute/path/to/project-checkpoint-kit" --skill project-checkpoint-kit -a codex --copy
 ```
 
 From a target project, inspect or install the tagged preview.
 
 ```bash
-npx skills add gunveer-sandhu/project-continuity-notes@v0.1.0 --list
-npx skills add gunveer-sandhu/project-continuity-notes@v0.1.0 --skill project-continuity-notes -a codex --copy
-npx skills add gunveer-sandhu/project-continuity-notes@v0.1.0 --skill project-continuity-notes -a claude-code --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --list
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --skill project-checkpoint-kit -a claude-code --copy
 ```
 
 Choose the command for your host. A personal installation across projects uses `-g`. The [validation record](VALIDATION.md#claude-code) documents the Claude Code sign-in needed for a full run.
+
+Use `project-continuity-notes` as the skill name when installing the earlier v0.1.0 tag. [v0.1.0 release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.1.0)
 
 Manual installation remains available by copying the complete skill directory into the host's supported path. See the [README](../README.md), [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills), and [Claude Code skill documentation](https://code.claude.com/docs/en/skills). Copying only `SKILL.md` omits resources required by this package.
 

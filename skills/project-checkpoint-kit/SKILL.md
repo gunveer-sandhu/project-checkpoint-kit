@@ -1,9 +1,9 @@
 ---
-name: project-continuity-notes
+name: project-checkpoint-kit
 description: Maintain durable project context across agent sessions using explicit instructions, current state, evidence, work ownership, and handoffs. Use when setting up context for a continuing project, resuming interrupted work, coordinating agents, or repairing stale or conflicting project records. Works with local files or accessible shared documents.
 ---
 
-# Project Continuity Notes
+# Project Checkpoint Kit
 
 Make the project resumable from its saved artifacts. Keep the context small enough to read and precise enough to act on.
 
