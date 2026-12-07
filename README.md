@@ -4,7 +4,7 @@
 
 An instruction-driven context layer for long-running projects: keep project policy, current state, work ownership, evidence, and the next action outside the conversation. Give the next agent a small set of artifacts it can read and continue from.
 
-**v0.2.0 is a Codex-tested preview.** The validation record covers local setup, fresh-chat resumption, and the shared-storage mapping. [Validation record](docs/VALIDATION.md)
+**v0.3.0 is a Codex-tested preview.** The validation record covers local setup, fresh-chat resumption, and the shared-storage mapping. [Validation record](docs/VALIDATION.md)
 
 Use it for software development, research, operations, or any continuing project where a fresh session needs to know what is true, what has happened, and what remains. The core is a portable [Agent Skill](https://agentskills.io/specification). An optional Python helper initializes and checks local files; no hosted service is required.
 
@@ -21,15 +21,29 @@ Four files under your project's `.context/` directory:
 
 Add detailed guides, evidence artifacts, and history when they are useful. Existing documents can fulfill these roles: the skill asks agents to map what already exists before creating another system. The [context model](skills/project-checkpoint-kit/references/context-model.md) defines the fields and responsibilities.
 
+## Start with the files
+
+Copy the four [starter files](skills/project-checkpoint-kit/assets/templates/) into a `.context/` folder inside your project. Replace `{{PROJECT_NAME}}` with the project name and `{{UTC_NOW}}` with the current UTC time. Record your goal and standing constraints in `START_HERE.md` and the first concrete action in `HANDOFF.md`. You can also use existing documents for the same roles.
+
+Give the chat access to the project records and the relevant evidence. In a chat that returns text, ask for the updated file contents and save them in `.context/` before opening a fresh chat.
+
+**Save progress before you stop**
+
+> Update `.context/STATE.md` with what is confirmed and what remains open. Update `.context/WORK.csv` with task status and evidence, preserving the task IDs. Write the exact next action in `.context/HANDOFF.md`. If an earlier action has an unknown outcome, record what to check before retrying it.
+
+**Resume in a fresh chat**
+
+> Read `START_HERE.md`, `STATE.md`, the relevant rows in `WORK.csv`, and `HANDOFF.md` in `.context/`. Check the handoff against the current records and evidence. Continue the next authorized unfinished task, then update the project records.
+
 ## Install the preview
 
 From your project directory, install the tagged release for Codex.
 
 ```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --skill project-checkpoint-kit -a codex --copy
 ```
 
-[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.2.0)
+[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0)
 
 ## Try it locally
 
@@ -68,7 +82,11 @@ python3 .agents/skills/project-checkpoint-kit/scripts/context.py check .context 
 
 For a Claude Code installation, use `.claude/skills/project-checkpoint-kit/scripts/context.py` instead. If you already initialized the context, skip `init` and continue with the existing files.
 
-Invoke the skill in Codex with:
+When the storage location is open during first-time setup, the agent asks where to keep the records. It offers the applicable choices, such as existing project records, a local `.context/` folder, or a shared folder.
+
+The agent uses the project brief to fill in the goal, what counts as done, and the first action, asking about any gaps. You can also say who will pick up the handoff, when to save checkpoints, and whether a fresh chat should show you its next action and wait for review.
+
+In Codex, start with this prompt.
 
 ```text
 $project-checkpoint-kit Set up durable context for this project using the existing files. Then continue the next authorized task.

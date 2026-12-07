@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-07 for the v0.2.0 Codex-tested preview. The installation checks for the published tag are recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.2.0).
+Updated 2026-12-07 for the v0.3.0 Codex-tested preview. The installation checks for the published tag are recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0).
 
 ## Original draft
 
@@ -62,6 +62,12 @@ This check used the connected Docs and Sheets tools in the same chat. Fresh-host
 ## v0.2.0 preview check
 
 A fresh standalone Codex CLI 0.174.0 chat used `$project-checkpoint-kit` to resume the synthetic research project. It preserved Alpha's completed work row and all source files, finished Beta and Gamma with one sourced finding per tool, and updated the handoff. The changed context passed the structural checker. Both bundled fixtures passed, and the Windows helper suite passed 14 tests with one symlink test skipped for account permissions.
+
+## v0.3.0 preview checks
+
+Standalone Codex CLI 0.174.0 asked for a storage choice in one clean project and for missing goal details in another. Both chats paused before creating context files. With a brief and a chosen location, a separate setup saved the handoff recipient, checkpoint timing, and review preference. The next chat proposed an action and waited for review before opening the task source or changing work.
+
+The four manually copied starter files passed the structural checker. In a separate synthetic example, a fresh chat used the README resume prompt and project files to finish both open tasks and preserve the completed work.
 
 ## Reproduce the deterministic checks
 

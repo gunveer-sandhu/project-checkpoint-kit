@@ -1,6 +1,6 @@
 # Distribution and release
 
-Version 0.2.0 is a Codex-tested preview. The tagged GitHub release is the distribution source. [Release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.2.0)
+Version 0.3.0 is a Codex-tested preview. The tagged GitHub release is the distribution source. [Release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0)
 
 ## Package one canonical skill
 
@@ -24,9 +24,9 @@ npx skills add "/absolute/path/to/project-checkpoint-kit" --skill project-checkp
 From a target project, inspect or install the tagged preview.
 
 ```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --list
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --skill project-checkpoint-kit -a codex --copy
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.2.0 --skill project-checkpoint-kit -a claude-code --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --list
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --skill project-checkpoint-kit -a claude-code --copy
 ```
 
 Choose the command for your host. A personal installation across projects uses `-g`. The [validation record](VALIDATION.md#claude-code) documents the Claude Code sign-in needed for a full run.
