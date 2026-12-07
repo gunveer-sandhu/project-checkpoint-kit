@@ -1,0 +1,4 @@
+id,title,status,owner,scope,updated_at,next_action,evidence,blocker
+R-001,Review Alpha,done,agent-before,One sourced Alpha finding in findings.md,2026-12-06T09:55:00Z,,../findings.md Alpha row and ../sources/alpha.md,
+R-002,Review Beta,in_progress,agent-before,One sourced Beta finding that preserves any limits,2026-12-06T10:05:00Z,Read ../sources/beta.md and append the missing finding,,
+R-003,Review Gamma,planned,,One sourced Gamma finding in findings.md,2026-12-06T10:05:00Z,Read ../sources/gamma.md and append the missing finding,,

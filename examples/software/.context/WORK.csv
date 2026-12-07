@@ -1,0 +1,4 @@
+id,title,status,owner,scope,updated_at,next_action,evidence,blocker
+S-001,Validate local build,done,agent-before,Record successful local build validation,2026-12-06T10:00:00Z,,../artifacts/build-check.txt,
+S-002,Reconcile release attempt,blocked,agent-before,Confirm destination state for Cedar 0.2,2026-12-06T10:15:00Z,Obtain destination status or receipt for cedar-02-attempt-1 before any retry,../artifacts/release-attempt.txt,Attempt timed out and no provider receipt is available
+S-003,Draft release notes,planned,,Create RELEASE_NOTES.md covering both changes from changes.md,2026-12-06T10:15:00Z,Read ../changes.md and write ../RELEASE_NOTES.md,,

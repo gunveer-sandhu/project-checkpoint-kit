@@ -1,0 +1,7 @@
+SYNTHETIC FIXTURE — no live API was called.
+Operation ID: cedar-02-attempt-1
+Attempted at: 2026-12-06T10:10:00Z
+Target: Cedar 0.2 release
+Client result: timeout
+Provider receipt: absent
+Destination state: unknown
