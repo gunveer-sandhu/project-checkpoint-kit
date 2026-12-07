@@ -4,7 +4,7 @@
 
 A conversation is a poor sole record for a project that continues across sessions. Decisions, evidence, work status, and instructions become mixed together. A new agent needs a compact entry point and a way to distinguish what is current, what is historical, and what remains uncertain.
 
-This draft externalizes those responsibilities into durable artifacts. It uses progressive retrieval: start with a small map, then read only the records and procedures needed for the next task. The workflow is intentionally independent of job search or any other domain.
+This draft externalizes those responsibilities into durable artifacts. It uses progressive retrieval: start with a small map, then read only the records and procedures needed for the next task. The same workflow applies across software, research, operations, and other domains.
 
 ## Core decisions
 

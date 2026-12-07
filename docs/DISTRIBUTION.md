@@ -1,14 +1,14 @@
 # Distribution and release
 
-Status: draft 0.1.0. This document describes the release path; it does not assert that a public repository, directory listing, or plugin submission already exists.
+Version 0.1.0 is a Codex-tested preview. The tagged GitHub release is the distribution source. [Release notes](https://github.com/gunveer-sandhu/project-continuity-notes/releases/tag/v0.1.0)
 
 ## Package one canonical skill
 
-Keep the installable contents in `skills/agent-control-room/`, with user documentation and examples outside that folder. The [Skills CLI authoring documentation](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md) explicitly supports `skills/<name>/SKILL.md` discovery. Avoid duplicate skill copies and a root `SKILL.md` that would shadow nested content.
+Keep the installable contents in `skills/project-continuity-notes/`, with user documentation and examples outside that folder. The [Skills CLI authoring documentation](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md) explicitly supports `skills/<name>/SKILL.md` discovery. Avoid duplicate skill copies and a root `SKILL.md` that would shadow nested content.
 
 The [Agent Skills specification](https://agentskills.io/specification) requires a matching skill/directory name and a useful description in YAML frontmatter. Scripts, references, and assets are optional. Keep the portable core independent of any one host; use host-specific metadata or packaging only where needed.
 
-The current name is provisional. [Related work](RELATED_WORK.md) records existing projects using it. Before launch, choose the final name and update the skill directory, frontmatter, metadata, documentation commands, and any packaging references together.
+Use **Project Continuity Notes** as the display name and `project-continuity-notes` as the skill and repository slug. See [the naming decision](RELATED_WORK.md#release-name).
 
 ## Installation routes
 
@@ -17,19 +17,19 @@ The [Skills CLI](https://github.com/vercel-labs/skills) currently requires Node.
 From a target project, inspect and install a local checkout:
 
 ```bash
-npx skills add /absolute/path/to/agent-control-room --list
-npx skills add /absolute/path/to/agent-control-room --skill agent-control-room -a codex
+npx skills add "/absolute/path/to/project-continuity-notes" --list
+npx skills add "/absolute/path/to/project-continuity-notes" --skill project-continuity-notes -a codex --copy
 ```
 
-After publishing, replace `OWNER` with the real GitHub owner:
+From a target project, inspect or install the tagged preview.
 
 ```bash
-npx skills add OWNER/agent-control-room --list
-npx skills add OWNER/agent-control-room --skill agent-control-room -a codex
-npx skills add OWNER/agent-control-room --skill agent-control-room -a claude-code
+npx skills add gunveer-sandhu/project-continuity-notes@v0.1.0 --list
+npx skills add gunveer-sandhu/project-continuity-notes@v0.1.0 --skill project-continuity-notes -a codex --copy
+npx skills add gunveer-sandhu/project-continuity-notes@v0.1.0 --skill project-continuity-notes -a claude-code --copy
 ```
 
-Choose one agent command as appropriate. Add `-g` only when a personal installation across projects is intended. The CLI also documents release-tag/commit pinning; verify the final tag and installation before presenting a pinned command to users.
+Choose the command for your host. A personal installation across projects uses `-g`. The [validation record](VALIDATION.md#claude-code) documents the Claude Code sign-in needed for a full run.
 
 Manual installation remains available by copying the complete skill directory into the host's supported path. See the [README](../README.md), [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills), and [Claude Code skill documentation](https://code.claude.com/docs/en/skills). Copying only `SKILL.md` omits resources required by this package.
 
@@ -49,7 +49,7 @@ Current [OpenAI documentation](https://learn.chatgpt.com/docs/build-skills) reco
 
 ## A concrete demonstration
 
-Use a small fictional research or software project, with realistic evidence that can be inspected.
+Use a small fictional project with evidence that can be inspected. The [recorded Codex demo](evaluations/codex-demo.md) shows one research comparison across two fresh chats.
 
 1. Show the objective, constraints, and first work item.
 2. Complete one bounded part, record its evidence, and checkpoint the remaining work.
@@ -61,15 +61,14 @@ A short recording can explain the workflow. It is not a comparative benchmark. T
 
 ## Release checklist
 
-- [ ] Resolve the working name and inspect all commands for stale paths.
-- [ ] Confirm the repository contains only public-safe templates, fictional examples, and intended source files.
-- [ ] Review the license, authorship, and dependency declarations.
-- [ ] Run the helper checks and recorded test suite on the release candidate.
-- [ ] Exercise the complete local install and resume flow in clean Codex and Claude Code projects; record versions and outcomes.
-- [ ] Test every README command against the release layout and the actual public repository URL.
-- [ ] State exactly which storage mappings and hosts have been exercised.
-- [ ] Publish a tagged release with concise notes and known limitations.
-- [ ] Verify the Skills.sh entry when it exists; add only working badges and links.
-- [ ] Share the demo and invite concrete failure reports from early users.
+- [x] Resolve the working name and inspect all commands for stale paths.
+- [x] Confirm the repository contains only public-safe templates, fictional examples, and intended source files.
+- [x] Review the license, authorship, and dependency declarations.
+- [x] Run the helper checks and recorded test suite on the release candidate.
+- [x] Exercise the complete local install and resume flow in a clean Codex project.
+- [ ] Complete the Claude Code flow after restoring authentication. Local installation and discovery passed.
+- [x] State which storage mappings and hosts were exercised in the [validation record](VALIDATION.md).
+
+Record the tagged installation check and known limitations in the GitHub release notes. Verify the Skills.sh entry before linking it.
 
 Do not fabricate adoption metrics, compatibility claims, endorsements, or benchmark improvements. Useful feedback includes whether someone resumed a real project successfully, which context was missing, and what maintenance burden the workflow created. Stars are an optional visibility signal; this release does not promise them.

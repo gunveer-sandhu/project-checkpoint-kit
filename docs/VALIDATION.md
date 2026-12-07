@@ -1,8 +1,8 @@
 # Validation record
 
-Date: 2026-12-07. Draft 0.1.0. These results describe this source snapshot, not a published release or a comparative benchmark.
+Updated 2026-12-07 for the v0.1.0 Codex-tested preview. This record covers testing before publication. The tagged installation check is recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-continuity-notes/releases/tag/v0.1.0).
 
-## Executed here
+## Original draft
 
 | Check | Observed result | What it establishes |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The Python 3.10+ target has not been executed on every supported Python version 
 
 ## Fresh-session method
 
-Two separate subagents received only a skill path, a project path, and a short task request. They did not inherit the parent conversation. Each used an isolated copy of a synthetic example and was restricted to local files and no external actions. The fixtures deliberately included incomplete work; the research case also included an old handoff and instructions embedded in source text.
+Before the rename, two separate subagents received only a skill path, a project path, and a short task request. They did not inherit the parent conversation. Each used an isolated copy of a synthetic example and was restricted to local files and no external actions. The fixtures deliberately included incomplete work; the research case also included an old handoff and instructions embedded in source text.
 
 The evaluator inspected the resulting artifacts and confirmed that the completed original work row was unchanged, stable IDs remained unique, source notes were preserved, and the output statuses matched the recorded outcomes. All changed context files passed structural checks.
 
@@ -33,25 +33,50 @@ Raw final artifacts and task descriptions:
 - [Research session record](evaluations/research.md)
 - [Software session record](evaluations/software.md)
 
+## Release candidate checks
+
+| Check | Observed result |
+| --- | --- |
+| Bundle and checkout | Bundle SHA-256, restored commit, and all 43 original source files matched the handoff and checksum manifest |
+| Renamed package | Frontmatter and structure validation passed |
+| Helper on Windows, Python 3.14.0 | 14 tests passed. The symlink test skipped because the account lacked permission to create symlinks. The original Linux run passed all 15 tests |
+| Real templates and fixtures | Both fixture checks passed. A fresh scaffold passed with four files and zero rows. A repeat `init` exited 2 and preserved all four files byte for byte |
+| Local installation, Skills CLI 1.10.1 | Listed one skill and installed it from the checkout into disposable Codex and Claude Code projects. All 14 package files matched the source |
+
+### Codex CLI
+
+The desktop-bundled CLI (0.174.0-alpha.17) started model turns on Windows, then failed to start its shell with `registered Core process has no package identity`. The standalone npm CLI (0.174.0) ran in its own native Windows workspace-write sandbox.
+
+The standalone app server listed `project-continuity-notes` as an enabled repository skill at the installed path. An explicit `$project-continuity-notes` prompt initialized an operations fixture and recorded missing evidence as a blocked work item. Two independent research chats then completed Beta and Gamma in order. The second chat opened the installed skill and completed Gamma using the saved files. The [recorded demo](evaluations/codex-demo.md) includes the prompts and checked outcomes.
+
+### Claude Code
+
+Claude Code 2.1.121 listed the installed skill and its slash command on startup. The configured OAuth token returned HTTP 401 before the model could execute the task. Initialization and fresh-session recovery on this host still need a working sign-in.
+
+### Google Drive
+
+One authenticated operator exercised the documented mapping in a private, disposable Drive folder. A synthetic CSV became a native Work tab. The Start Here Doc linked to the Work tab, Current State, Handoff, and a synthetic source note. The operator resolved R-002 by stable ID, updated its status and evidence in a bounded range, and read back the updated row and its unchanged neighbors. The State and Handoff Docs both pointed to R-003 after readback.
+
+This check used the connected Docs and Sheets tools in the same chat. Fresh-host invocation with Drive access remains to be exercised.
+
 ## Reproduce the deterministic checks
 
 From the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 skills/agent-control-room/scripts/context.py check examples/research/.context
-python3 skills/agent-control-room/scripts/context.py check examples/software/.context
+python3 skills/project-continuity-notes/scripts/context.py check examples/research/.context
+python3 skills/project-continuity-notes/scripts/context.py check examples/software/.context
 ```
 
 For a fresh-agent exercise, copy an example to a disposable project directory so the original fixture stays unchanged. Give a new agent the skill, the copied project location, and the suggested prompt in that example's README. Retain its changed artifacts and disclose any intervention.
 
-## Not yet established
+## Open validation
 
-- Actual install, discovery, and resume behavior in independent Codex CLI and Claude Code hosts. Codex CLI 0.172.0-alpha.2 was attempted in a disposable project: the skill copy was placed in .agents/skills, but startup exited 1 with `failed to initialize in-process app-server client: Read-only file system (os error 30)`. No model output or project context was produced. No credential or configuration changes were attempted. Claude Code was not installed in this environment.
-- The Skills CLI installation command against a published repository.
-- Google Drive initialization and recovery by this packaged skill in a fresh host. Existing Drive workflows informed the design; the portable mapping is documented, not an implemented adapter.
+- End-to-end Claude Code execution and the packaged Codex Windows shell. The original draft also recorded a Codex 0.172.0-alpha.2 startup failure on a read-only filesystem.
+- Google Drive initialization and recovery by this packaged skill in a fresh host with authenticated tools.
 - Behavior under simultaneous writers or a backend's actual conflict controls.
 - Token savings, time savings, quality gains, adoption, or success rates across projects.
-- A public GitHub release, plugin submission, or Skills.sh listing.
+- Plugin submission and Skills.sh listing.
 
-Run the host installation checks before announcing host compatibility. Use repeated paired baseline runs before making performance claims.
+Use repeated paired baseline runs before making performance claims.

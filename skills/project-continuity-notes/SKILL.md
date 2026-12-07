@@ -1,9 +1,9 @@
 ---
-name: agent-control-room
+name: project-continuity-notes
 description: Maintain durable project context across agent sessions using explicit instructions, current state, evidence, work ownership, and handoffs. Use when setting up context for a continuing project, resuming interrupted work, coordinating agents, or repairing stale or conflicting project records. Works with local files or accessible shared documents.
 ---
 
-# Agent Control Room
+# Project Continuity Notes
 
 Make the project resumable from its saved artifacts. Keep the context small enough to read and precise enough to act on.
 
@@ -28,7 +28,7 @@ python3 scripts/context.py init /absolute/project/path --name "Project name"
 python3 scripts/context.py check /absolute/project/path/.context
 ```
 
-The project directory must already exist. The helper creates four files under `.context/` and refuses an existing destination. Python 3.10+ is needed only for the optional helper. Without a shell, copy the four [templates](assets/templates/) with the available storage tools and replace their project name and timestamp fields.
+The project directory must already exist. The helper creates four files under `.context/` and refuses an existing destination. Use the host's Python 3.10+ command, such as `python` on Windows. You can also copy the four [templates](assets/templates/) with the available storage tools and replace their project name and timestamp fields.
 
 Fill the objective, standing constraints, actual authority, context routes, and first next action from available evidence. Keep unresolved details explicit. Do not invent approvals or previous accomplishments. An empty scaffold passes structural checks but is not a completed project setup until these project-specific fields are useful.
 

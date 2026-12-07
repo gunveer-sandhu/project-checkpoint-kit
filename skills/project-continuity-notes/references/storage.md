@@ -6,7 +6,7 @@ The workflow needs readable, writable durable artifacts. It does not depend on a
 | --- | --- | --- |
 | Entry point | .context/START_HERE.md | Start Here Google Doc |
 | Current state | .context/STATE.md | Current State Doc or an Overview tab |
-| Work records | .context/WORK.csv | Work tab in a Control Room Sheet |
+| Work records | .context/WORK.csv | Work tab in a project spreadsheet |
 | Handoff | .context/HANDOFF.md | Handoff Doc |
 | History | Optional HISTORY.md | Dated History tab or Doc |
 | Procedures and evidence | Linked guides and artifacts | Linked Docs, files, or exact Sheet rows |

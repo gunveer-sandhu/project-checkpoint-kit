@@ -24,7 +24,9 @@ The intended focus of this draft is a small, domain-independent set of project r
 - [Hermes Agent Control Room](https://github.com/shannhk/hermes-agent-control-room): a particularly close folder-and-operating-methodology use of the name.
 - [Agent Control Room](https://agent-cr.com/): a separate product for deterministic agent authorization.
 
-Keep the name provisional until a release decision is made. A more distinct name would make discovery and attribution easier. The name does not imply affiliation with any of these projects.
+## Release name
+
+**Project Continuity Notes** describes the project records that let a fresh session resume work across domains. A GitHub repository-name search for `project-continuity-notes` returned no matches on 2026-12-07. [GitHub search](https://github.com/search?q=project-continuity-notes+in%3Aname&type=repositories)
 
 ## Claims to avoid
 
