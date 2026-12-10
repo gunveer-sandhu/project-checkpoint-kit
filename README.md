@@ -6,17 +6,17 @@ Project Checkpoint Kit is an open-source Agent Skill for **AI project memory, ta
 - **Coordinate agent teams** using stable task IDs, named owners, and evidence-backed results.
 - **Recover interrupted work** by checking blocked tasks and unconfirmed outcomes before retrying.
 
-**v0.3.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
+**v0.3.1 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
 
 ## Install the preview
 
 From your project directory, install the tagged release for Codex.
 
 ```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.1 --skill project-checkpoint-kit -a codex --copy
 ```
 
-[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0)
+[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1)
 
 In Codex, start with this prompt.
 
@@ -110,7 +110,7 @@ In Claude Code, use `/project-checkpoint-kit` with the same request. A later ses
 Use Project Checkpoint Kit to resume this project. Read .context/START_HERE.md, reconcile the current work and handoff, and continue the next actionable task.
 ```
 
-Installing a skill makes the workflow available. It does not make the agent read project context on every turn. An appropriate short pointer in the project's existing `AGENTS.md` or `CLAUDE.md` can route future sessions; preserve the instructions already there.
+Installing a skill makes the workflow available. It does not make the agent read project context on every turn. A short pointer in the project's `AGENTS.md` or `CLAUDE.md` can route future sessions. The skill previews the exact edit and waits for approval before writing it.
 
 ## The working loop
 

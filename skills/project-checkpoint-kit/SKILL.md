@@ -42,7 +42,7 @@ The project directory must already exist. The helper creates four files under `.
 
 Fill the objective, standing constraints, actual authority, context routes, and first next action from available evidence. Keep unresolved details explicit. Do not invent approvals or previous accomplishments. An empty scaffold passes structural checks but is not a completed project setup until these project-specific fields are useful.
 
-Add a short pointer to the existing host entry file, such as `AGENTS.md` or `CLAUDE.md`, only when appropriate and authorized. Preserve all existing instructions. Creating a folder alone does not make a host discover or read it.
+If a routing pointer would help, identify the exact host entry file within the current project, such as `AGENTS.md` or `CLAUDE.md`. Preview the exact addition or diff, or the full text for a new file, and preserve existing instructions. Wait for explicit approval of that edit before writing. Creating a folder alone does not make a host discover or read it.
 
 ## Execute and checkpoint
 

@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-07 for the v0.3.0 Codex-tested preview. The installation checks for the published tag are recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0).
+Updated 2026-12-10 for the v0.3.1 Codex-tested preview. The installation checks for the published tag are recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1).
 
 ## Original draft
 
@@ -72,6 +72,10 @@ The four manually copied starter files passed the structural checker. In a separ
 ## Agent team coordination
 
 Two standalone Codex CLI 0.174.0 worker chats used the v0.3.0 skill in one disposable research project. Their runs overlapped. Each wrote its assigned note, and file hashes confirmed the shared ledger, handoff, report, and sources were unchanged during the worker phase. A separate coordinator chat verified the notes, integrated them into the report, preserved the completed Alpha row, and updated the shared records. The final context passed the structural checker. [Agent team demo](evaluations/agent-team-demo.md)
+
+## v0.3.1 preview checks
+
+In one synthetic local project, a Codex subagent created the four context records and previewed an exact addition to the existing `AGENTS.md`. The file was byte-identical to its original before approval. After explicit approval in the fixture, the agent applied the addition and preserved the original instructions. The local structure checker and all 15 existing helper tests passed.
 
 ## Reproduce the deterministic checks
 

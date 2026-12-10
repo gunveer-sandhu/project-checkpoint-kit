@@ -13,7 +13,7 @@ The workflow needs readable, writable durable artifacts. It does not depend on a
 
 ## Local files
 
-Use the bundled initializer or copy the templates. Preserve existing AGENTS.md, CLAUDE.md, and application files. Add only a short routing pointer when useful.
+Use the bundled initializer or copy the templates. Preserve existing `AGENTS.md`, `CLAUDE.md`, and application files. For a routing pointer, follow the [project instruction file review](../SKILL.md#set-up-project-context).
 
 For Git-backed work, review the diff and commit only the intended records under the project's normal workflow. Keep secrets and private project records out of a public repository. Commit history is useful provenance, but uncommitted changes and external effects still need a handoff.
 
