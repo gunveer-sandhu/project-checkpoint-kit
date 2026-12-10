@@ -1,14 +1,30 @@
 # Project Checkpoint Kit
 
-Project Checkpoint Kit gives people and AI agents shared records they can use across chats and handoffs.
+Project Checkpoint Kit is an open-source Agent Skill for **AI project memory, task coordination, and handoffs across chats**. Give a fresh Codex chat the project goal, completed work, supporting evidence, and the exact next action. When agents work in parallel, each can see who owns a task and where to save its result.
 
-- **Coordinate agent teams.** Split work into assigned tasks, collect separate results with evidence, and keep a single shared record of progress.
-- **Resume a project.** Give a fresh chat or teammate the goal, completed work, and the next action.
-- **Recover interrupted work.** Keep blocked tasks and unconfirmed outcomes visible while independent work continues.
+- **Resume a project in a new chat** using saved decisions, work status, and the latest handoff.
+- **Coordinate agent teams** using stable task IDs, named owners, and evidence-backed results.
+- **Recover interrupted work** by checking blocked tasks and unconfirmed outcomes before retrying.
 
-**v0.3.0 is a Codex-tested preview.** [Validation record](docs/VALIDATION.md)
+**v0.3.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
 
-Use it for software development, research, operations, or any continuing project where a fresh session needs to know what is true, what has happened, and what remains. The core is a portable [Agent Skill](https://agentskills.io/specification). An optional Python helper initializes and checks local files; no hosted service is required.
+## Install the preview
+
+From your project directory, install the tagged release for Codex.
+
+```bash
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --skill project-checkpoint-kit -a codex --copy
+```
+
+[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0)
+
+In Codex, start with this prompt.
+
+```text
+$project-checkpoint-kit Set up durable context for this project using the existing files. Then continue the next authorized task.
+```
+
+For file-based setup, use the [four starter files and save and resume prompts](#start-with-the-files). See the [recorded multi-agent demo](#coordinate-an-agent-team) for a worked example.
 
 ## What it creates
 
@@ -46,16 +62,6 @@ Give the chat access to the project records and the relevant evidence. In a chat
 **Resume in a fresh chat**
 
 > Read `START_HERE.md`, `STATE.md`, the relevant rows in `WORK.csv`, and `HANDOFF.md` in `.context/`. Check the handoff against the current records and evidence. Continue the next authorized unfinished task, then update the project records.
-
-## Install the preview
-
-From your project directory, install the tagged release for Codex.
-
-```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.0 --skill project-checkpoint-kit -a codex --copy
-```
-
-[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.0)
 
 ## Try it locally
 
@@ -98,12 +104,6 @@ When the storage location is open during first-time setup, the agent asks where 
 
 The agent uses the project brief to fill in the goal, what counts as done, and the first action, asking about any gaps. You can also say who will pick up the handoff, when to save checkpoints, and whether a fresh chat should show you its next action and wait for review.
 
-In Codex, start with this prompt.
-
-```text
-$project-checkpoint-kit Set up durable context for this project using the existing files. Then continue the next authorized task.
-```
-
 In Claude Code, use `/project-checkpoint-kit` with the same request. A later session can start with:
 
 ```text
@@ -142,4 +142,10 @@ The [helper](skills/project-checkpoint-kit/scripts/context.py) checks required f
 
 The skill provides a project convention for keeping context across sessions. Agents read the context, maintain the records, and verify consequential claims.
 
-License: [MIT](LICENSE).
+## Design review before coding
+
+Pair Project Checkpoint Kit with [Tandem](https://github.com/gunveer-sandhu/tandem) when you want the agent to explain design tradeoffs and get your approval before implementing a plan. Project Checkpoint Kit carries those decisions, their evidence, and the next action into the next chat.
+
+## License
+
+[MIT](LICENSE)
