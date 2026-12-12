@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-12. See the [Checkpoint Drive v0.5.0 compatibility checks](#checkpoint-drive-v050-compatibility) for the current checkout and the [kit v0.5.0 checks](#v050-preview-checks) for the published preview.
+Updated 2026-12-12. See the [Checkpoint Drive v0.5.0 compatibility checks](#checkpoint-drive-v050-compatibility) for kit v0.5.1 and the [kit v0.5.0 checks](#v050-preview-checks) for the previous preview.
 
 ## Original draft
 
@@ -101,7 +101,7 @@ The local helper passed all 15 tests. A new scaffold and both existing example f
 
 ## Checkpoint Drive v0.5.0 compatibility
 
-The kit v0.5.1 candidate passed the 16 Python tests, both example checks and five offline tests against the [released companion](https://github.com/gunveer-sandhu/checkpoint-drive/tree/a9a917c2565b5f0386fca9d253604121166fb777/skills/checkpoint-drive). The offline tests use fictional records and temporary storage.
+Kit v0.5.1 passed the 16 Python tests, both example checks and five offline tests against the [released companion](https://github.com/gunveer-sandhu/checkpoint-drive/tree/a9a917c2565b5f0386fca9d253604121166fb777/skills/checkpoint-drive). The offline tests use fictional records and temporary storage.
 
 - The kit points to the companion's installed guides and recommends its v0.5.0 skill folder.
 - A seven-tab resume and a graph lookup agree on the replacement decision. A proposal stays pending.
