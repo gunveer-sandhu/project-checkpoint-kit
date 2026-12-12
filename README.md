@@ -6,17 +6,17 @@ Project Checkpoint Kit is an open-source Agent Skill for **AI project memory, ta
 - **Coordinate agent teams** using stable task IDs, named owners, and evidence-backed results.
 - **Recover interrupted work** by checking blocked tasks and unconfirmed outcomes before retrying.
 
-**v0.5.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
+**v0.5.1 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
 
 ## Install the preview
 
 From your project directory, install the tagged release for Codex.
 
 ```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.5.0 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.5.1 --skill project-checkpoint-kit -a codex --copy
 ```
 
-[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.5.0)
+[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.5.1)
 
 In Codex, start with this prompt.
 
@@ -40,7 +40,7 @@ To add just the optional companion, follow the [Checkpoint Drive installation in
 
 ```text
 Use $skill-installer to install both skills from these GitHub folders.
-https://github.com/gunveer-sandhu/project-checkpoint-kit/tree/v0.5.0/skills/project-checkpoint-kit
+https://github.com/gunveer-sandhu/project-checkpoint-kit/tree/v0.5.1/skills/project-checkpoint-kit
 https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.5.0/skills/checkpoint-drive
 ```
 
@@ -48,9 +48,9 @@ If the host misses a general continuation request, start with `$project-checkpoi
 
 For an authorized save, the kit uses the same Sheet and checks the written records by ID. See [how the seven tabs map to the kit](skills/project-checkpoint-kit/references/storage.md#checkpoint-drive).
 
-### What changes in the v0.5.1 candidate
+### What’s new in v0.5.1
 
-The installation commands above use the published kit v0.5.0. To try the updated instructions before release, point your agent at [this checkout’s skill](skills/project-checkpoint-kit/SKILL.md) with Checkpoint Drive v0.5.0 installed. Existing seven-tab Sheets need no migration.
+With Checkpoint Drive v0.5.0 installed, the kit uses the features already enabled for your project. Existing seven-tab Sheets need no migration.
 
 - **Finding a decision.** When the project has the four optional search tabs, the agent uses graph links, keywords and local vector search when available. A close match never overrides a settled decision. Older handoffs are loaded only for history questions.
 - **Working offline.** On a trusted device already linked to the Sheet, the agent can use a verified local copy and queue authorized edits. It checks Drive on reconnect or at the next writable session, then confirms each save by reading it back. Read-only requests leave the queue alone. Sync runs only while an agent is active.
