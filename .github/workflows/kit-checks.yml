@@ -43,3 +43,13 @@ jobs:
           package-manager-cache: false
       - name: Verify the Checkpoint Drive integration with fictional records
         run: node tests/checkpoint-drive.mjs .test-deps/checkpoint-drive/skills/checkpoint-drive
+      - name: Fetch the companion with readiness support
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: gunveer-sandhu/checkpoint-drive
+          ref: 17f762f10fce68c8b919fb0a3ded4793d2b679e8 # checkpoint-drive PR 28
+          path: .test-deps/drive-readiness
+          sparse-checkout: skills/checkpoint-drive
+          persist-credentials: false
+      - name: Check readiness and read-only queue inspection
+        run: node tests/checkpoint-drive.mjs .test-deps/drive-readiness/skills/checkpoint-drive --readiness

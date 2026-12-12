@@ -111,6 +111,12 @@ The kit v0.5.1 candidate passed the 16 Python tests, both example checks and fiv
 
 In a separate read-only exercise, a fresh agent received the two skill paths, a fictional export question and simulated connector responses. It applied the replacement format, kept the proposed format open, identified the next step and first archived handoff, and reported an unsynced edit separately. The prompt supplied the records, including a deliberately outdated search hit. This exercise checks how the agent interprets the instructions. Live Drive access, host discovery and model quality were outside its scope.
 
+## Readiness checks in this checkout
+
+The kit checks both the published Checkpoint Drive v0.5.0 and the [companion with readiness support](https://github.com/gunveer-sandhu/checkpoint-drive/pull/28). The second suite runs the same fictional handoff tests plus a search coverage test. It uses a process without a model, a directly edited decision and links to both a current and a replaced record. It also inspects a pending upload in a new process and verifies that the queued edit survives.
+
+In a separate read-only exercise, a fresh agent received the two skill paths and fictional status responses. It distinguished eight current vectors out of nine from a previous query that compared none. It also distinguished one queued edit from three proposals. The exercise used supplied responses and did not test live Drive or automatic host selection.
+
 ## Reproduce the deterministic checks
 
 From the repository root:
@@ -125,6 +131,12 @@ For the optional integration suite, use Node 22.14 or later and a separate check
 
 ```bash
 node tests/checkpoint-drive.mjs ../checkpoint-drive/skills/checkpoint-drive
+```
+
+For the additional checks, use a checkout of the readiness commit pinned in [the workflow](../.github/workflows/kit-checks.yml) at `../checkpoint-drive`.
+
+```bash
+node tests/checkpoint-drive.mjs ../checkpoint-drive/skills/checkpoint-drive --readiness
 ```
 
 For a fresh-agent exercise, copy an example to a disposable project directory so the original fixture stays unchanged. Give a new agent the skill, the copied project location, and the suggested prompt in that example's README. Retain its changed artifacts and disclose any intervention.

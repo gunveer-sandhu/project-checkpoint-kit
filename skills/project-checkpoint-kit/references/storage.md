@@ -33,9 +33,17 @@ Use the installed `$checkpoint-drive` skill's procedures for the verified accoun
 
 For a decision change, append the new decision in the same scope using the current decision ID as predecessor. A checkpoint alone cannot change a settled decision. Write only the requested changes. If a save has an unknown outcome, reconcile the same ID before retrying.
 
-### Choose a read path
-
 The following guide paths are relative to the installed Checkpoint Drive skill. Use only features supported by the host and the existing project.
+
+### Check readiness
+
+At startup, follow the companion's `references/readiness.md` when available. Reuse fresh results for the same account and Sheet. For a routine resume, prefer the current query's evidence over an extra download or model probe. If the guide or local execution is unavailable, skip the commands below and use the normal read paths. Leave unsupported checks unknown.
+
+- **Check the project.** After the usual freshness check, use `session.readiness()` or `node scripts/sync-cli.mjs readiness` for a verified link. Otherwise run `node scripts/readiness.mjs` from the companion's skill directory only with a complete authorized active snapshot. Send the tables under `tables` as JSON on standard input. Include `"sync": null` only for a confirmed unlinked project. Omit `sync` when unknown. Never create a link, download a model or modify records during a check.
+- **Interpret the result.** Check the layout, `graphLinks`, current vector coverage and model status. Claim vector search for a query only when `retrieval.mode` is `hybrid` and `retrieval.compared` is positive. Check `retrieval.unindexed` for gaps. Distinguish queued edits from proposals and confirmed saves.
+- **Report what matters.** For a status request, summarize cache, sync, graph and vector availability, then stop. During ordinary work, flag only material gaps, pending edits or conflicts. Pause affected writes on a conflict. Continue with verified records when optional search is unavailable.
+
+### Choose a read path
 
 - **Standard memory.** Resolve all seven core tabs using `references/host-drive.md` or the configured server's `references/mcp.md`. Use selective reads for a long history where supported. Resolve replacement chains before filtering to the project and relevant work area.
 - **Linked memory.** Follow `references/sync.md` on the trusted device. Bind the host-verified account and file ID. For read-only work, use a read-only session even if this device normally writes. Refresh after known Sheet edits and before consequential decisions. If the connector omits an exact version, let the companion recheck editable active rows. Never infer freshness from modification time alone. Only use offline data for an authorized link and identify any pending changes separately from confirmed Drive records.

@@ -65,6 +65,14 @@ To bring existing Docs into a memory, name the source documents and ask for a mi
 
 For a larger project, give an exact work scope when you know it. The companion checks all replacement links, keeps project-wide decisions and can skip unrelated or historical row bodies. A [cross-client exercise](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.5.0/docs/interoperability.md) uses fictional records to test continuity on a new host.
 
+## Check project memory
+
+> Is Atlas ready to use? Check the local cache, pending changes, graph links and vector search. Just report.
+
+The kit in this checkout [checks readiness](skills/project-checkpoint-kit/references/storage.md#check-readiness) when it resumes a verified memory. With a compatible Checkpoint Drive installation, the agent can tell whether it found a working model, how many records have current vectors and whether a search actually used them. Older versions still support ordinary resumes. The agent leaves any unverified details open.
+
+Checking readiness never enables sync, installs a model, changes the Sheet or uploads queued edits.
+
 ## What local setup creates
 
 Four files under your project's `.context/` directory:
