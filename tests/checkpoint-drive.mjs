@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 assert.ok(process.argv[2], "Pass the path to the Checkpoint Drive skill folder.");
 const companion = path.resolve(process.argv[2]);
 const scripts = path.join(companion, "scripts");
+const readiness = process.argv.includes("--readiness");
 const { COLUMNS, HYBRID_HEADERS, planHybridIndex, resolveMemory, retrieveMemory } = await import(
   pathToFileURL(path.join(scripts, "resolve.mjs"))
 );
@@ -26,6 +27,9 @@ test("the kit routes to guides shipped with the recommended companion", () => {
     ["references/storage.md", ["host-drive", "mcp", "sync", "hybrid", "archive"]],
     ["references/checkpoints.md", ["save", "sync"]],
   ];
+  const storage = readFileSync(new URL("references/storage.md", kit), "utf8");
+  assert.ok(storage.includes("references/readiness.md"));
+  if (readiness) routes.push(["references/storage.md", ["readiness"]]);
   for (const [document, guides] of routes) {
     const instructions = readFileSync(new URL(document, kit), "utf8");
     for (const guide of guides) {
@@ -70,6 +74,34 @@ function checkBriefing(page) {
   );
   assert.equal(page.open_tasks[0].id, "T1");
   assert.equal(page.checkpoint.next_action, "Draft T1.");
+}
+
+if (readiness) {
+  test("readiness distinguishes search coverage, actual comparisons and a sync link", () => {
+    const tables = memory();
+    const check = (sync) => run("readiness.mjs", [], { tables, sync });
+    const standard = check(null);
+    assert.equal(standard.layout, "standard");
+    assert.equal(standard.sync, "unlinked");
+    assert.equal(standard.vectorSearch, "off");
+
+    for (const [tab, header] of Object.entries(HYBRID_HEADERS)) tables[tab] = [header];
+    tables.Entities.push(["E1", "Reception", task, "project"]);
+    tables.Relationships.push(["E1", "governed_by", "D1"], ["E1", "governed_by", "D2"]);
+    const plan = planHybridIndex(tables);
+    Object.assign(tables, plan.finish(plan.pending.map(() => [1, ...Array(383).fill(0)])));
+    tables.Decisions[2][4] = "Require advance reservations.";
+    const report = check();
+    assert.equal(report.sync, "unknown");
+    assert.equal(report.graphLinks, 1);
+    assert.equal(report.vectors.current, report.vectors.eligible - 1);
+    assert.equal(report.model.status, "missing");
+    assert.equal(report.vectorSearch, "model-unavailable");
+    const page = run("hybrid.mjs", ["search"], { tables, task });
+    assert.equal(page.retrieval.compared, 0);
+    assert.equal(page.retrieval.graphLinks, 1);
+    checkBriefing(page);
+  });
 }
 
 test("seven-tab resume and graph lookup apply the same settled policy", () => {
@@ -141,6 +173,14 @@ test("offline handoff survives restart and stays pending until simulated readbac
   const local = resume();
   assert.equal(local.checkpoint.id, "S2");
   assert.equal(local.sync.pending, 1);
+  if (readiness) {
+    const status = run("sync-cli.mjs", ["readiness"], {}, env);
+    assert.equal(status.cache, "available");
+    assert.equal(status.sync, "pending");
+    assert.equal(status.pending, 1);
+    assert.equal(status.next, undefined);
+    assert.equal(resume().sync.pending, 1);
+  }
   const readOnly = observe(false);
   assert.equal(readOnly.pending, 1);
   assert.equal(readOnly.next, undefined);

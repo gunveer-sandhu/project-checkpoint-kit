@@ -1,6 +1,6 @@
 ---
 name: project-checkpoint-kit
-description: "Continue a named project across chats ('Let's continue Project Atlas'), recall past decisions, save a checkpoint, set up project memory, migrate selected Google Docs, coordinate agents, or repair conflicting records. Use the project's existing files or shared documents. Automatically use Checkpoint Drive for matching Google Drive memories when available."
+description: "Continue a named project across chats ('Let's continue Project Atlas'), recall past decisions, check project memory readiness, save a checkpoint, set up project memory, migrate selected Google Docs, coordinate agents, or repair conflicting records. Use the project's existing files or shared documents. Automatically use Checkpoint Drive for matching Google Drive memories when available."
 ---
 
 # Project Checkpoint Kit
@@ -9,17 +9,17 @@ Make the project resumable from its saved artifacts. Keep the context small enou
 
 ## Choose the project memory
 
-Apply this step before resuming, recalling a decision, or saving. Respect the user's scope and any known project entry point. If the user or project already designates local files, ordinary Docs, or another tracker, keep those records authoritative for their assigned roles. Skip Drive discovery for those roles.
+Apply this step before resuming, checking readiness, recalling a decision, or saving. Respect the user's scope and any known project entry point. If the user or project already designates local files, ordinary Docs, or another tracker, keep those records authoritative for their assigned roles. Skip Drive discovery for those roles.
 
 For a named project with no known storage, or a project mapped to Checkpoint Drive, **use the installed `$checkpoint-drive` skill automatically** when available and access is allowed. Read its `SKILL.md` from the host's skill catalog. Do this even when the user only says “Let's continue Project Atlas.” Do not wait for a second invocation, a folder link, or a storage choice.
 
 - **Already linked to a local cache.** Use the companion's sync procedure for the verified account and Sheet. Check freshness at startup. Preserve pending edits. When genuinely offline, use only an authorized, previously verified snapshot for that project. Report cached or pending results. A failed permission check or changed account must stop access.
 - **No existing link.** Use the companion's native Drive guide or the configured Checkpoint Drive MCP server. Reuse a verified lookup from this request. Never enable sync or change the Sheet layout during discovery.
-- **One verified memory.** Use the confirmed ID of `PCK Memory — <project>` and the [Checkpoint Drive mapping](references/storage.md#checkpoint-drive). Pass the task and known scope to the companion. Prefer hybrid retrieval when supported and enabled. Keep all applicable decisions and constraints in force, even when they rank below a closer text match. Use the latest active handoff for ordinary resumes and request archived handoffs only for historical questions.
+- **One verified memory.** Use the confirmed ID of `PCK Memory — <project>` and the [Checkpoint Drive mapping](references/storage.md#checkpoint-drive). Pass the task and known scope to the companion. Automatically [check readiness](references/storage.md#check-readiness) and use the best available search without repeating setup questions. Keep all applicable decisions and constraints in force, even when they rank below a closer text match. Use the latest active handoff for ordinary resumes and request archived handoffs only for historical questions.
 - **No match after a complete search, or companion absent.** Use the ordinary file and shared-document workflow below. If a specific memory was expected but cannot be read, report the gap instead of substituting another source.
 - **Ambiguous, incomplete or inaccessible.** Resolve the specific uncertainty before relying on that memory or writing. Keep independent work moving. Never treat a failed lookup as an empty project.
 
-Discovery and recall are read-only. Do not flush queued edits during a read-only request. Never create, import or mirror records just because a lookup missed. Delegate only memory operations to Checkpoint Drive. Apply the kit's review and ownership rules before performing the task once.
+Discovery, readiness checks and recall are read-only. Do not flush queued edits during a read-only request. Never create, import or mirror records just because a lookup missed. Delegate only memory operations to Checkpoint Drive. Apply the kit's review and ownership rules before performing the task once.
 
 ## Start or resume
 
