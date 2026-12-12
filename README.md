@@ -6,17 +6,17 @@ Project Checkpoint Kit is an open-source Agent Skill for **AI project memory, ta
 - **Coordinate agent teams** using stable task IDs, named owners, and evidence-backed results.
 - **Recover interrupted work** by checking blocked tasks and unconfirmed outcomes before retrying.
 
-**v0.3.1 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
+**v0.4.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
 
 ## Install the preview
 
 From your project directory, install the tagged release for Codex.
 
 ```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.3.1 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.4.0 --skill project-checkpoint-kit -a codex --copy
 ```
 
-[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1)
+[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.4.0)
 
 In Codex, start with this prompt.
 
@@ -26,7 +26,29 @@ $project-checkpoint-kit Set up durable context for this project using the existi
 
 For file-based setup, use the [four starter files and save and resume prompts](#start-with-the-files). See the [recorded multi-agent demo](#coordinate-an-agent-team) for a worked example.
 
-## What it creates
+## Resume by name with Google Drive
+
+If you already have [Checkpoint Drive](https://github.com/gunveer-sandhu/checkpoint-drive) installed and Google Drive connected, try this in a fresh chat with a project that has a memory Sheet.
+
+> Let's continue Project Atlas.
+
+When the kit runs, it checks the project's existing storage choice. For a named project without a known location, it asks Checkpoint Drive to find `PCK Memory — Atlas`. One matching Sheet supplies the current decisions, work and handoff. The agent follows explicit replacement links to find the active decision and leaves proposals open.
+
+The kit reads the memory before acting. If two Sheets match, the agent asks which one to use. A lookup never creates a Sheet or migrates older Docs. Local projects and existing trackers keep their current workflow.
+
+To add just the optional companion, follow the [Checkpoint Drive installation instructions](https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.3.0#install-in-codex). For a fresh installation, paste this into Codex.
+
+```text
+Use $skill-installer to install both skills from these GitHub folders.
+https://github.com/gunveer-sandhu/project-checkpoint-kit/tree/v0.4.0/skills/project-checkpoint-kit
+https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.3.0/skills/checkpoint-drive
+```
+
+If the host misses a general continuation request, start with `$project-checkpoint-kit`. You can leave the storage choice to the kit.
+
+For an authorized save, the kit uses the same Sheet and checks the written records by ID. See [how the seven tabs map to the kit](skills/project-checkpoint-kit/references/storage.md#checkpoint-drive).
+
+## What local setup creates
 
 Four files under your project's `.context/` directory:
 

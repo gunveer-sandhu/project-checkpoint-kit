@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-10 for the v0.3.1 Codex-tested preview. The installation checks for the published tag are recorded in the [GitHub release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1).
+Updated 2026-12-12. See [Checkpoint Drive integration checks](#checkpoint-drive-integration-checks) for the latest tests and [v0.3.1 release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1) for the earlier installation checks.
 
 ## Original draft
 
@@ -76,6 +76,18 @@ Two standalone Codex CLI 0.174.0 worker chats used the v0.3.0 skill in one dispo
 ## v0.3.1 preview checks
 
 In one synthetic local project, a Codex subagent created the four context records and previewed an exact addition to the existing `AGENTS.md`. The file was byte-identical to its original before approval. After explicit approval in the fixture, the agent applied the addition and preserved the original instructions. The local structure checker and all 15 existing helper tests passed.
+
+## Checkpoint Drive integration checks
+
+The installed kit and Checkpoint Drive v0.3.0 were exercised in Codex with one fictional project and a connected Google account. Two fresh agents received the same project name. One request named the kit and asked for a draft and any outstanding choice. The other asked only to continue the named project. Both agents were given a folder boundary and read-only access. The evaluator restated the user's permission for the fixture when the agents encountered an earlier access restriction. Neither received the decisions or the next task in the prompt.
+
+Both agents loaded the kit, followed its instructions to load Checkpoint Drive and used the connected Drive and Sheets tools. They retrieved the handoff, drafted the requested item, applied the newer accepted decision and kept a proposal open. The explicit kit run used one scoped search, one metadata read and one cell read covering all seven tabs. Neither run changed Drive.
+
+In a separate offline exercise, an agent planned a decision replacement and a checkpoint using simulated connector replies. After an append timed out, the agent used the matching readback to avoid a duplicate. This exercise covered reasoning about a save. It did not exercise a live write through the kit.
+
+The standalone kit passed frontmatter validation, all 15 helper tests and both bundled fixture checks. A clean extraction of its 14-file archive matched the installed files and initialized and checked a disposable local project. An agent given only the kit and a copy of the research example identified the unfinished work despite a stale handoff. It also saw the example README, which describes the intended outcome.
+
+These exercises check individual outcomes. Host skill selection still depends on the request and the available skills. To repeat the Drive exercise, use a disposable project with a replaced decision, a separate proposal and a checkpoint with a specific writing task. In a fresh session, ask to continue the named project without describing the task. Verify the draft, the decision applied, the choice left open and the absence of writes.
 
 ## Reproduce the deterministic checks
 

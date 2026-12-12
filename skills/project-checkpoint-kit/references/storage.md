@@ -19,7 +19,25 @@ For Git-backed work, review the diff and commit only the intended records under 
 
 The helper supports local files only. It does not automatically manage Git, merge conflicts, locks, or environment secrets.
 
-## Google Drive
+## Checkpoint Drive
+
+When the optional `$checkpoint-drive` skill finds the project's memory, use its connected Drive and Sheets procedures. Keep the verified spreadsheet ID for this request. Follow its schema and replacement rules for reads and writes. There is no need to create four additional documents.
+
+| Kit role | Checkpoint Drive records |
+| --- | --- |
+| Entry and working agreement | Project objective in Facts, applicable Decisions and Constraints, and pointers in Sources. Honor any existing entry document for policy. |
+| Current state | Confirmed Facts, current Decisions, active Constraints and open Tasks. Keep proposals, unverified facts and unresolved conflicts separate. |
+| Work | Tasks for work the Sheet owns. Preserve the logical work ID in the text or a linked tracker, along with owner, acceptance criteria and blockers as applicable. Each replacement row gets a new record ID and points back via `supersedes`. |
+| Handoff | Latest applicable Sessions checkpoint, including exact next action, work IDs and open questions. Check it against current records before acting. |
+| Evidence and history | Sources, evidence in each record's `source`, Lessons and predecessor links. Keep older rows intact. |
+
+For a decision change, append the new decision in the same scope using the current decision ID as predecessor. A checkpoint alone cannot change a settled decision. Write only the requested changes. If a save has an unknown outcome, reconcile the same ID before retrying.
+
+If another tracker owns a role, link to its authoritative record rather than copying its state into a competing tracker. Do not apply the local CSV header or checker to these tabs.
+
+## Google Drive with ordinary Docs and Sheets
+
+Use this mapping for existing document-based projects or when working without Checkpoint Drive. Use the creation steps only for authorized setup.
 
 1. Identify the intended existing folder and canonical documents by actual IDs or URLs. Check existing content and sharing.
 2. Reuse the current structure if it already fulfills the logical roles. Otherwise create the minimal Docs and Sheet needed using available authenticated tools. Use the CSV template header as the Work tab's schema; adapt an existing schema by recording the mapping.
