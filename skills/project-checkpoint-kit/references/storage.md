@@ -21,7 +21,7 @@ The helper supports local files only. It does not automatically manage Git, merg
 
 ## Checkpoint Drive
 
-When the optional `$checkpoint-drive` skill finds the project's memory, use its connected Drive and Sheets procedures or the configured Checkpoint Drive MCP server. Keep the verified spreadsheet ID for this request. Follow its schema and replacement rules for reads and writes. There is no need to create four additional documents.
+Use the installed `$checkpoint-drive` skill's procedures for the verified account and spreadsheet ID. These records replace the four local files for the roles assigned to this Sheet. Pass the user's task, known work scope and read or write permissions to the companion. Reuse the resolved briefing when it is fresh.
 
 | Kit role | Checkpoint Drive records |
 | --- | --- |
@@ -32,6 +32,15 @@ When the optional `$checkpoint-drive` skill finds the project's memory, use its 
 | Evidence and history | Sources, evidence in each record's `source`, Lessons and predecessor links. Keep older rows intact. |
 
 For a decision change, append the new decision in the same scope using the current decision ID as predecessor. A checkpoint alone cannot change a settled decision. Write only the requested changes. If a save has an unknown outcome, reconcile the same ID before retrying.
+
+### Choose a read path
+
+The following guide paths are relative to the installed Checkpoint Drive skill. Use only features supported by the host and the existing project.
+
+- **Standard memory.** Resolve all seven core tabs using `references/host-drive.md` or the configured server's `references/mcp.md`. Use selective reads for a long history where supported. Resolve replacement chains before filtering to the project and relevant work area.
+- **Linked memory.** Follow `references/sync.md` on the trusted device. Bind the host-verified account and file ID. For read-only work, use a read-only session even if this device normally writes. Refresh after known Sheet edits and before consequential decisions. If the connector omits an exact version, let the companion recheck editable active rows. Never infer freshness from modification time alone. Only use offline data for an authorized link and identify any pending changes separately from confirmed Drive records.
+- **Hybrid retrieval.** When the task is known and `Entities`, `Relationships`, `Search Index` and `Embeddings` are present, follow `references/hybrid.md`. Inspect the top two candidates when available and follow relevant links to their current records. A match cannot promote a proposal, resolve a conflict or override scope. If the model is unavailable, use graph and keyword matching where supported. If the extension is incomplete, report the gap and use verified core records. Never create missing tabs or rebuild an index during a read.
+- **Earlier handoffs.** For a historical request, check the companion's `references/archive.md` and include `Session Archive` if present. Keep the merged history out of the active cache. Offline reads and the standalone MCP server cannot search this tab. Report limited coverage instead of concluding that a handoff never existed. Moving handoffs requires an explicit request and a single writer. Ordinary checkpoints leave history in place.
 
 If another tracker owns a role, link to its authoritative record rather than copying its state into a competing tracker. Do not apply the local CSV header or checker to these tabs.
 

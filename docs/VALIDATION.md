@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-12. See [v0.5.0 checks](#v050-preview-checks) for the latest tests and [v0.3.1 release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1) for the earlier installation checks.
+Updated 2026-12-12. See the [Checkpoint Drive v0.5.0 compatibility checks](#checkpoint-drive-v050-compatibility) for the current checkout and the [kit v0.5.0 checks](#v050-preview-checks) for the published preview.
 
 ## Original draft
 
@@ -99,6 +99,18 @@ The kit and Checkpoint Drive v0.4.0 were installed together in Codex. Three sepa
 
 The local helper passed all 15 tests. A new scaffold and both existing example fixtures passed structural checks. The companion's [interoperability checks](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.4.0/docs/interoperability.md) include a local server connection from Claude Code. The model request failed at authentication, so Claude's end-to-end behavior remains unverified.
 
+## Checkpoint Drive v0.5.0 compatibility
+
+The kit v0.5.1 candidate passed the 16 Python tests, both example checks and five offline tests against the [released companion](https://github.com/gunveer-sandhu/checkpoint-drive/tree/a9a917c2565b5f0386fca9d253604121166fb777/skills/checkpoint-drive). The offline tests use fictional records and temporary storage.
+
+- The kit points to the companion's installed guides and recommends its v0.5.0 skill folder.
+- A seven-tab resume and a graph lookup agree on the replacement decision. A proposal stays pending.
+- A synthetic vector gives the proposal the closest match. The accepted decision still applies. A direct edit to its text takes effect even with an outdated vector.
+- Separate helper processes stage and recover an offline handoff. A read-only refresh leaves it queued. A simulated matching readback clears it.
+- History lookup finds an archived handoff only when given the archive. The active handoff stays current.
+
+In a separate read-only exercise, a fresh agent received the two skill paths, a fictional export question and simulated connector responses. It applied the replacement format, kept the proposed format open, identified the next step and first archived handoff, and reported an unsynced edit separately. The prompt supplied the records, including a deliberately outdated search hit. This exercise checks how the agent interprets the instructions. Live Drive access, host discovery and model quality were outside its scope.
+
 ## Reproduce the deterministic checks
 
 From the repository root:
@@ -107,6 +119,12 @@ From the repository root:
 python3 -m unittest discover -s tests -v
 python3 skills/project-checkpoint-kit/scripts/context.py check examples/research/.context
 python3 skills/project-checkpoint-kit/scripts/context.py check examples/software/.context
+```
+
+For the optional integration suite, use Node 22.14 or later and a separate checkout of Checkpoint Drive v0.5.0 at `../checkpoint-drive`. The required GitHub check fetches the exact release commit above. The tests need no Google account, model download or package installation.
+
+```bash
+node tests/checkpoint-drive.mjs ../checkpoint-drive/skills/checkpoint-drive
 ```
 
 For a fresh-agent exercise, copy an example to a disposable project directory so the original fixture stays unchanged. Give a new agent the skill, the copied project location, and the suggested prompt in that example's README. Retain its changed artifacts and disclose any intervention.
