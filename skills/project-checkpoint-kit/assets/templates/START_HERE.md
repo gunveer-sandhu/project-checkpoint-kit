@@ -27,3 +27,5 @@ Add links to procedures only when needed. Use one canonical record for each kind
 ## Working agreement
 
 Define scope and acceptance criteria before marking work complete. Preserve unknown outcomes, dated evidence, and exact continuation points. Use one writer for shared canonical state unless actual backend conflict controls are in place.
+
+When authorized to maintain project memory, the designated writer checkpoints meaningful changes before finishing a task or handing off. Record any user preference for manual saves or disabled automatic saves here. Read-only work leaves the records unchanged.

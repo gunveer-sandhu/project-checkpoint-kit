@@ -1,6 +1,6 @@
 ---
 name: project-checkpoint-kit
-description: "Continue a named project across chats ('Let's continue Project Atlas'), recall past decisions, save a checkpoint, set up project memory, coordinate agents, or repair conflicting records. Use the project's existing files or shared documents. Automatically use Checkpoint Drive for matching Google Drive memories when available."
+description: "Continue a named project across chats ('Let's continue Project Atlas'), recall past decisions, save a checkpoint, set up project memory, migrate selected Google Docs, coordinate agents, or repair conflicting records. Use the project's existing files or shared documents. Automatically use Checkpoint Drive for matching Google Drive memories when available."
 ---
 
 # Project Checkpoint Kit
@@ -11,9 +11,9 @@ Make the project resumable from its saved artifacts. Keep the context small enou
 
 Apply this step before resuming, recalling a decision, or saving. Respect the user's scope and any known project entry point. If the user or project already designates local files, ordinary Docs, or another tracker, keep those records authoritative for their assigned roles. Skip Drive discovery for those roles.
 
-For a named project with no known storage, or a project mapped to Checkpoint Drive, **use the installed `$checkpoint-drive` skill automatically** when available and Drive access is allowed. Read its `SKILL.md` from the host's skill catalog and follow its native Drive guide. Do this even when the user only says “Let's continue Project Atlas.” Do not wait for a second invocation, a folder link, or a storage choice. Reuse a lookup already completed in this request.
+For a named project with no known storage, or a project mapped to Checkpoint Drive, **use the installed `$checkpoint-drive` skill automatically** when available and Drive access is allowed. Read its `SKILL.md` from the host's skill catalog and use its native Drive guide or the user's configured Checkpoint Drive MCP server. Do this even when the user only says “Let's continue Project Atlas.” Do not wait for a second invocation, a folder link, or a storage choice. Reuse a lookup already completed in this request.
 
-- **One verified memory.** Use the confirmed ID of `PCK Memory — <project>`. Have Checkpoint Drive read and resolve all seven tabs. Use the [storage mapping](references/storage.md#checkpoint-drive) in place of the four files. Apply the review and ownership rules below before acting. Perform the task once.
+- **One verified memory.** Use the confirmed ID of `PCK Memory — <project>`. Have Checkpoint Drive resolve all seven tabs. For a large history, load the current project-wide and relevant work-area records using its selective read procedure. Use the [storage mapping](references/storage.md#checkpoint-drive) in place of the four files. Apply the review and ownership rules below before acting. Perform the task once.
 - **No match after a complete search, or companion absent.** Use the ordinary file and shared-document workflow below. If a specific memory was expected but cannot be read, report the gap instead of substituting another source.
 - **Ambiguous, incomplete or inaccessible.** Resolve the specific uncertainty before relying on that memory or writing. Keep independent work moving. Never treat a failed lookup as an empty project.
 
@@ -28,6 +28,10 @@ Discovery and recall are read-only. Never create, import or mirror records just 
 5. Load the procedure and evidence needed for the task. Reconcile conflicts using scope, authority, observation time, and evidence. State the objective, acceptance criteria, next step, and material unknowns briefly. Continue authorized work where the facts are settled.
 
 For the file contract and field meanings, read [the context model](references/context-model.md). For Google Drive, read [the storage mapping](references/storage.md).
+
+## Migrate existing Google Docs
+
+A request to continue, organize or summarize a project is not a migration request. When asked to migrate, use the installed Checkpoint Drive skill's `references/migrate.md` on the selected Docs. Preview proposed records, their sources, conflicts and which roles would change. Preserve the originals. Apply only an approved plan, verify the destination and keep the previous mapping until the user authorizes the switch. If the companion or access is missing, provide the reviewable plan only.
 
 ## Set up project context
 
@@ -62,7 +66,7 @@ If a routing pointer would help, identify the exact host entry file within the c
 - Define the boundary and acceptance criteria in the work row's `scope`, or link to a task specification. Separate a parent outcome from its individual partitions.
 - Record the current owner when work is active. Use one designated writer for shared canonical records unless the storage system supplies real conflict controls. An owner field is not a lock.
 - Distinguish facts observed at a stated time, accepted decisions, proposals, and unknowns. Recheck changeable facts when their freshness affects the next action; do not prescribe a universal expiry period.
-- Save checkpoints at the user's chosen times. By default, save meaningful progress at task boundaries and before an expected interruption. Record exact remaining work, the last confirmed result, and the next command, query, filter, or record ID.
+- **Before finishing a task**, run the [automatic checkpoint procedure](references/checkpoints.md) when responsible for maintaining project memory. Save one verified handoff after a material decision, milestone, blocker, handoff or expected interruption without waiting for a reminder. Respect a manual or disabled policy. Reading or proposing work alone never triggers a save.
 - Mark `done` only after the stated scope and acceptance criteria are satisfied and evidence is recorded. A created draft, queued write, attempted action, completed subtask, or structural check proves only that narrower result.
 - If an external action has an unknown outcome, record the attempted action and missing receipt. Reconcile the destination before retrying. Do not infer failure from silence or a timeout.
 - Read back changed durable records after a meaningful write batch when the storage tools permit it. Report uncertain persistence explicitly.
@@ -71,7 +75,7 @@ Use [recovery and coordination](references/recovery.md) for interruption, ambigu
 
 ## Save a checkpoint or hand off
 
-For an authorized save to a Checkpoint Drive memory, use `$checkpoint-drive` and its write procedure for the updates below. Append decisions, task changes and the session handoff to their mapped tabs. Link replacements to the current record and verify each write by ID. Do not create parallel files or update unrelated tabs. A resume or recall alone does not authorize a save.
+For an authorized save to a Checkpoint Drive memory, use `$checkpoint-drive` and its write procedure for the updates below. Append only the changed records and a handoff when due, using their mapped tabs. Link replacements to the current record and verify each write by ID. Do not create parallel files or update unrelated tabs. A resume or recall alone does not authorize a save.
 
 1. Update authoritative task rows and the compact current-state summary. Preserve useful superseded decisions or observations in the optional [history template](assets/HISTORY.template.md); do not append the whole conversation.
 2. Write a short handoff for the person or chat picking up the work. Include task IDs, current evidence locations, the exact next action, unresolved outcomes, and what to recheck. Point to current records for details.

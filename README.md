@@ -6,17 +6,17 @@ Project Checkpoint Kit is an open-source Agent Skill for **AI project memory, ta
 - **Coordinate agent teams** using stable task IDs, named owners, and evidence-backed results.
 - **Recover interrupted work** by checking blocked tasks and unconfirmed outcomes before retrying.
 
-**v0.4.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
+**v0.5.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
 
 ## Install the preview
 
 From your project directory, install the tagged release for Codex.
 
 ```bash
-npx skills add gunveer-sandhu/project-checkpoint-kit@v0.4.0 --skill project-checkpoint-kit -a codex --copy
+npx skills add gunveer-sandhu/project-checkpoint-kit@v0.5.0 --skill project-checkpoint-kit -a codex --copy
 ```
 
-[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.4.0)
+[Release notes and installation checks](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.5.0)
 
 In Codex, start with this prompt.
 
@@ -36,17 +36,25 @@ When the kit runs, it checks the project's existing storage choice. For a named 
 
 The kit reads the memory before acting. If two Sheets match, the agent asks which one to use. A lookup never creates a Sheet or migrates older Docs. Local projects and existing trackers keep their current workflow.
 
-To add just the optional companion, follow the [Checkpoint Drive installation instructions](https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.3.0#install-in-codex). For a fresh installation, paste this into Codex.
+To add just the optional companion, follow the [Checkpoint Drive installation instructions](https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.4.0#install-in-codex). For a fresh installation, paste this into Codex.
 
 ```text
 Use $skill-installer to install both skills from these GitHub folders.
-https://github.com/gunveer-sandhu/project-checkpoint-kit/tree/v0.4.0/skills/project-checkpoint-kit
-https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.3.0/skills/checkpoint-drive
+https://github.com/gunveer-sandhu/project-checkpoint-kit/tree/v0.5.0/skills/project-checkpoint-kit
+https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.4.0/skills/checkpoint-drive
 ```
 
 If the host misses a general continuation request, start with `$project-checkpoint-kit`. You can leave the storage choice to the kit.
 
 For an authorized save, the kit uses the same Sheet and checks the written records by ID. See [how the seven tabs map to the kit](skills/project-checkpoint-kit/references/storage.md#checkpoint-drive).
+
+## Keep the handoff current
+
+When authorized to maintain a project's memory, the designated writer saves a checkpoint at a milestone, changed decision, blocker, handoff or expected interruption. Read-only requests and unchanged work leave memory alone. Manual and disabled timing are supported. Saves run as part of the agent's turn, so an unexpected shutdown can still interrupt one. See [when the kit saves](skills/project-checkpoint-kit/references/checkpoints.md).
+
+To bring existing Docs into a memory, name the source documents and ask for a migration preview. Checkpoint Drive shows the proposed records and their sources before writing. After approval, it verifies each change and leaves the originals in place. Use the [migration guide](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.4.0/skills/checkpoint-drive/references/migrate.md) for retries and conflicts.
+
+For a larger project, give an exact work scope when you know it. The companion checks all replacement links, keeps project-wide decisions and can skip unrelated or historical row bodies. A [cross-client exercise](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.4.0/docs/interoperability.md) uses fictional records to test continuity on a new host.
 
 ## What local setup creates
 

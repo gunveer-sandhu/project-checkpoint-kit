@@ -1,6 +1,6 @@
 # Validation record
 
-Updated 2026-12-12. See [Checkpoint Drive integration checks](#checkpoint-drive-integration-checks) for the latest tests and [v0.3.1 release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1) for the earlier installation checks.
+Updated 2026-12-12. See [v0.5.0 checks](#v050-preview-checks) for the latest tests and [v0.3.1 release notes](https://github.com/gunveer-sandhu/project-checkpoint-kit/releases/tag/v0.3.1) for the earlier installation checks.
 
 ## Original draft
 
@@ -89,6 +89,16 @@ The standalone kit passed frontmatter validation, all 15 helper tests and both b
 
 These exercises check individual outcomes. Host skill selection still depends on the request and the available skills. To repeat the Drive exercise, use a disposable project with a replaced decision, a separate proposal and a checkpoint with a specific writing task. In a fresh session, ask to continue the named project without describing the task. Verify the draft, the decision applied, the choice left open and the absence of writes.
 
+## v0.5.0 preview checks
+
+The kit and Checkpoint Drive v0.4.0 were installed together in Codex. Three separate agent runs used one new fictional Google Doc and an empty, private memory Sheet. Their scope was limited to this fixture. The test coordinator restated the later authorization for fictional records when earlier read-only instructions conflicted with the live test.
+
+1. A migration preview produced four records with source locations. The coordinator approved this exact fixture plan. The agent verified the four writes by ID. Repeating the preview produced four skips and no new rows. The source document retained its revision and text.
+2. A second agent received the new publication day and permission to maintain that memory as the only writer. Its prompt did not ask for a checkpoint. The agent appended a successor to the previous decision and one handoff. It verified that only those two rows changed.
+3. A third agent received a continuation request with a project name, a read-only boundary and a request to draft the next item. It used the replacement day, preserved the fictional-data qualification and left the unresolved proposal open. It did not receive the answer in its prompt.
+
+The local helper passed all 15 tests. A new scaffold and both existing example fixtures passed structural checks. The companion's [interoperability checks](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.4.0/docs/interoperability.md) include a local server connection from Claude Code. The model request failed at authentication, so Claude's end-to-end behavior remains unverified.
+
 ## Reproduce the deterministic checks
 
 From the repository root:
@@ -104,7 +114,7 @@ For a fresh-agent exercise, copy an example to a disposable project directory so
 ## Open validation
 
 - End-to-end Claude Code execution and the packaged Codex Windows shell. The original draft also recorded a Codex 0.172.0-alpha.2 startup failure on a read-only filesystem.
-- Google Drive initialization and recovery by this packaged skill in a fresh host with authenticated tools.
+- Recovery after an interrupted live Drive write across distinct hosts. The disconnected-write exercise currently uses synthetic storage.
 - Simultaneous writes to the same shared record and backend conflict controls.
 - Token savings, time savings, quality gains, adoption, or success rates across projects.
 - Plugin submission and Skills.sh listing.

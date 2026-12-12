@@ -21,7 +21,7 @@ The helper supports local files only. It does not automatically manage Git, merg
 
 ## Checkpoint Drive
 
-When the optional `$checkpoint-drive` skill finds the project's memory, use its connected Drive and Sheets procedures. Keep the verified spreadsheet ID for this request. Follow its schema and replacement rules for reads and writes. There is no need to create four additional documents.
+When the optional `$checkpoint-drive` skill finds the project's memory, use its connected Drive and Sheets procedures or the configured Checkpoint Drive MCP server. Keep the verified spreadsheet ID for this request. Follow its schema and replacement rules for reads and writes. There is no need to create four additional documents.
 
 | Kit role | Checkpoint Drive records |
 | --- | --- |
