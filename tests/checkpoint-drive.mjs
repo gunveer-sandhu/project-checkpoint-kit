@@ -21,7 +21,7 @@ const task = "pier kiosk";
 test("the kit routes to guides shipped with the recommended companion", () => {
   const kit = new URL("../skills/project-checkpoint-kit/", import.meta.url);
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  assert.ok(readme.includes("checkpoint-drive/tree/v0.5.0/skills/checkpoint-drive"));
+  assert.ok(readme.includes("checkpoint-drive/tree/v0.6.0/skills/checkpoint-drive"));
   const routes = [
     ["SKILL.md", ["migrate"]],
     ["references/storage.md", ["host-drive", "mcp", "sync", "hybrid", "archive"]],
