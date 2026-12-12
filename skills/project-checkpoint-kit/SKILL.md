@@ -11,13 +11,15 @@ Make the project resumable from its saved artifacts. Keep the context small enou
 
 Apply this step before resuming, recalling a decision, or saving. Respect the user's scope and any known project entry point. If the user or project already designates local files, ordinary Docs, or another tracker, keep those records authoritative for their assigned roles. Skip Drive discovery for those roles.
 
-For a named project with no known storage, or a project mapped to Checkpoint Drive, **use the installed `$checkpoint-drive` skill automatically** when available and Drive access is allowed. Read its `SKILL.md` from the host's skill catalog and use its native Drive guide or the user's configured Checkpoint Drive MCP server. Do this even when the user only says “Let's continue Project Atlas.” Do not wait for a second invocation, a folder link, or a storage choice. Reuse a lookup already completed in this request.
+For a named project with no known storage, or a project mapped to Checkpoint Drive, **use the installed `$checkpoint-drive` skill automatically** when available and access is allowed. Read its `SKILL.md` from the host's skill catalog. Do this even when the user only says “Let's continue Project Atlas.” Do not wait for a second invocation, a folder link, or a storage choice.
 
-- **One verified memory.** Use the confirmed ID of `PCK Memory — <project>`. Have Checkpoint Drive resolve all seven tabs. For a large history, load the current project-wide and relevant work-area records using its selective read procedure. Use the [storage mapping](references/storage.md#checkpoint-drive) in place of the four files. Apply the review and ownership rules below before acting. Perform the task once.
+- **Already linked to a local cache.** Use the companion's sync procedure for the verified account and Sheet. Check freshness at startup. Preserve pending edits. When genuinely offline, use only an authorized, previously verified snapshot for that project. Report cached or pending results. A failed permission check or changed account must stop access.
+- **No existing link.** Use the companion's native Drive guide or the configured Checkpoint Drive MCP server. Reuse a verified lookup from this request. Never enable sync or change the Sheet layout during discovery.
+- **One verified memory.** Use the confirmed ID of `PCK Memory — <project>` and the [Checkpoint Drive mapping](references/storage.md#checkpoint-drive). Pass the task and known scope to the companion. Prefer hybrid retrieval when supported and enabled. Keep all applicable decisions and constraints in force, even when they rank below a closer text match. Use the latest active handoff for ordinary resumes and request archived handoffs only for historical questions.
 - **No match after a complete search, or companion absent.** Use the ordinary file and shared-document workflow below. If a specific memory was expected but cannot be read, report the gap instead of substituting another source.
 - **Ambiguous, incomplete or inaccessible.** Resolve the specific uncertainty before relying on that memory or writing. Keep independent work moving. Never treat a failed lookup as an empty project.
 
-Discovery and recall are read-only. Never create, import or mirror records just because a lookup missed. The kit owns the workflow. Delegate only memory operations to Checkpoint Drive.
+Discovery and recall are read-only. Do not flush queued edits during a read-only request. Never create, import or mirror records just because a lookup missed. Delegate only memory operations to Checkpoint Drive. Apply the kit's review and ownership rules before performing the task once.
 
 ## Start or resume
 
@@ -75,9 +77,9 @@ Use [recovery and coordination](references/recovery.md) for interruption, ambigu
 
 ## Save a checkpoint or hand off
 
-For an authorized save to a Checkpoint Drive memory, use `$checkpoint-drive` and its write procedure for the updates below. Append only the changed records and a handoff when due, using their mapped tabs. Link replacements to the current record and verify each write by ID. Do not create parallel files or update unrelated tabs. A resume or recall alone does not authorize a save.
+For an authorized save to a Checkpoint Drive memory, follow the [checkpoint procedure](references/checkpoints.md#checkpoint-drive). For a linked project, use the companion's queue and verification path. For an unlinked project, use its ordinary write procedure. Never submit the same edit through both paths. A resume or recall alone does not authorize a save.
 
-1. Update authoritative task rows and the compact current-state summary. Preserve useful superseded decisions or observations in the optional [history template](assets/HISTORY.template.md); do not append the whole conversation.
+1. Update authoritative task rows and the compact current-state summary. File-based projects can preserve useful superseded decisions or observations in the optional [history template](assets/HISTORY.template.md). Keep Checkpoint Drive history in the same Sheet. Omit the full conversation.
 2. Write a short handoff for the person or chat picking up the work. Include task IDs, current evidence locations, the exact next action, unresolved outcomes, and what to recheck. Point to current records for details.
 3. Run the optional structural checker for local files. Resolve errors, but do not present a passing check as proof that facts are true, links work, or the agent completed the task.
 4. Report what is confirmed, what remains, and where to resume. Do not claim saved, sent, deployed, published, or applied without the corresponding observed result.

@@ -36,25 +36,34 @@ When the kit runs, it checks the project's existing storage choice. For a named 
 
 The kit reads the memory before acting. If two Sheets match, the agent asks which one to use. A lookup never creates a Sheet or migrates older Docs. Local projects and existing trackers keep their current workflow.
 
-To add just the optional companion, follow the [Checkpoint Drive installation instructions](https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.4.0#install-in-codex). For a fresh installation, paste this into Codex.
+To add just the optional companion, follow the [Checkpoint Drive installation instructions](https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.5.0#install-in-codex). To install both published releases, paste this into Codex.
 
 ```text
 Use $skill-installer to install both skills from these GitHub folders.
 https://github.com/gunveer-sandhu/project-checkpoint-kit/tree/v0.5.0/skills/project-checkpoint-kit
-https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.4.0/skills/checkpoint-drive
+https://github.com/gunveer-sandhu/checkpoint-drive/tree/v0.5.0/skills/checkpoint-drive
 ```
 
 If the host misses a general continuation request, start with `$project-checkpoint-kit`. You can leave the storage choice to the kit.
 
 For an authorized save, the kit uses the same Sheet and checks the written records by ID. See [how the seven tabs map to the kit](skills/project-checkpoint-kit/references/storage.md#checkpoint-drive).
 
+### What changes in the v0.5.1 candidate
+
+The installation commands above use the published kit v0.5.0. To try the updated instructions before release, point your agent at [this checkout’s skill](skills/project-checkpoint-kit/SKILL.md) with Checkpoint Drive v0.5.0 installed. Existing seven-tab Sheets need no migration.
+
+- **Finding a decision.** When the project has the four optional search tabs, the agent uses graph links, keywords and local vector search when available. A close match never overrides a settled decision. Older handoffs are loaded only for history questions.
+- **Working offline.** On a trusted device already linked to the Sheet, the agent can use a verified local copy and queue authorized edits. It checks Drive on reconnect or at the next writable session, then confirms each save by reading it back. Read-only requests leave the queue alone. Sync runs only while an agent is active.
+
+See the [compatibility checks](docs/VALIDATION.md#checkpoint-drive-v050-compatibility) for what was tested.
+
 ## Keep the handoff current
 
 When authorized to maintain a project's memory, the designated writer saves a checkpoint at a milestone, changed decision, blocker, handoff or expected interruption. Read-only requests and unchanged work leave memory alone. Manual and disabled timing are supported. Saves run as part of the agent's turn, so an unexpected shutdown can still interrupt one. See [when the kit saves](skills/project-checkpoint-kit/references/checkpoints.md).
 
-To bring existing Docs into a memory, name the source documents and ask for a migration preview. Checkpoint Drive shows the proposed records and their sources before writing. After approval, it verifies each change and leaves the originals in place. Use the [migration guide](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.4.0/skills/checkpoint-drive/references/migrate.md) for retries and conflicts.
+To bring existing Docs into a memory, name the source documents and ask for a migration preview. Checkpoint Drive shows the proposed records and their sources before writing. After approval, it verifies each change and leaves the originals in place. Use the [migration guide](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.5.0/skills/checkpoint-drive/references/migrate.md) for retries and conflicts.
 
-For a larger project, give an exact work scope when you know it. The companion checks all replacement links, keeps project-wide decisions and can skip unrelated or historical row bodies. A [cross-client exercise](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.4.0/docs/interoperability.md) uses fictional records to test continuity on a new host.
+For a larger project, give an exact work scope when you know it. The companion checks all replacement links, keeps project-wide decisions and can skip unrelated or historical row bodies. A [cross-client exercise](https://github.com/gunveer-sandhu/checkpoint-drive/blob/v0.5.0/docs/interoperability.md) uses fictional records to test continuity on a new host.
 
 ## What local setup creates
 

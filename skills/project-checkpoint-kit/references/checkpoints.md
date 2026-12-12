@@ -8,6 +8,13 @@ Run this check before returning a completed task, reporting a new blocker, handi
 4. **Save once.** Reconcile changed decisions and task records with their current IDs. Include the exact last verified result, work and decision IDs, a useful next action and only remaining questions. Use the existing store. Keep bulky drafts, personal data, secrets and raw chat out of the handoff. A checkpoint cannot change a decision.
 5. **Verify before reporting.** Read back the changes. If a write was interrupted, inspect its target and ID before repeating it. If some updates are confirmed, finish only the missing ones. Mention any uncertainty and the recovery step in the reply.
 
-For Checkpoint Drive, use its save procedure. Prefer its duplicate check against the current handoff in the exact same scope. Append one Sessions row after confirmed changes. For a configured MCP server, use the supported automatic event if available. Never also create a local handoff.
-
 For mapped files, update only affected work and state, then replace the continuation cursor in the existing handoff. Preserve other agents' changes. Keep a blocked or uncertain external outcome explicitly unresolved and include the check needed before any retry. If a write cannot be verified, do not claim the save succeeded.
+
+## Checkpoint Drive
+
+Use the [verified project mapping](storage.md#checkpoint-drive). Check the current handoff and any pending queue in the same scope for duplicates. The designated writer appends only changed records and one Sessions row when due. Leave unrelated tabs alone. Never create a second handoff in local files.
+
+1. **Choose one save path.** For an unlinked project, follow the companion's `references/save.md` or use a supported checkpoint event on the configured MCP server. For a linked project, follow the companion's `references/sync.md`. Stage each authorized change once with its stable ID and timestamp. Link a replacement to its current predecessor.
+2. **Reconcile pending work.** When online, reconcile immediately. Otherwise the agent checks Drive on reconnect or at the next writable session or checkpoint. Compare the full row and ID before retrying an uncertain write. Preserve both versions if they conflict and pause the affected work. Never discard a queued edit automatically. A read-only session must not upload pending work.
+3. **Report the observed outcome.** While offline, mark queued changes as pending and explain that other agents may still see the previous Drive version. Claim a remote save only after verified readback. If the companion reports `cacheUnavailable: true` after a verified save, report the save and the offline limitation separately. Do not resubmit the row.
+4. **Maintain search when enabled.** After a confirmed change, follow the companion's index refresh instructions with write authority. If indexing fails, report the stale index separately and use the verified records. Do not repeat a successful save.

@@ -83,11 +83,14 @@ class ContextTests(unittest.TestCase):
 
     def test_names_are_literal_and_markdown_escaped(self):
         marker = self.root / "must-not-exist"
-        name = f"<x> [link](file) `x` $(touch {marker})"
-        directory = self.initialize(name)
+        # Keep the input below the name limit even under a long temp directory.
+        name = '<x> [link](file) `x` $(touch "$PCK_MARKER")'
+        with patch.dict(os.environ, {"PCK_MARKER": str(marker)}):
+            directory = self.initialize(name)
         text = (directory / "STATE.md").read_text()
         self.assertIn(r"\<x\>", text)
         self.assertIn(r"\[link\]\(file\)", text)
+        self.assertIn(r"$PCK\_MARKER", text)
         self.assertFalse(marker.exists())
 
     def test_substitutions_are_not_recursive(self):
