@@ -8,6 +8,8 @@ Project Checkpoint Kit is an open-source Agent Skill for **AI project memory, ta
 
 **v0.6.0 is a Codex-tested preview.** The [skill instructions](skills/project-checkpoint-kit/SKILL.md) follow the [Agent Skills specification](https://agentskills.io/specification). The [validation record](docs/VALIDATION.md) describes the setup, resumption, and installation checks.
 
+[Try the interactive guide to handing off a project between Claude and Codex](https://wholeloom.com/guides/shared-ai-project-context/).
+
 ## Install the preview
 
 From your project directory, install the tagged release for Codex.
